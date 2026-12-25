@@ -99,10 +99,7 @@ Answer:"""
 # ── LLM Generation ───────────────────────────────────────────────────────────
 
 # OpenRouter API (free tier with Nemotron 120B)
-OPENROUTER_API_KEY = os.environ.get(
-    "OPENROUTER_API_KEY",
-    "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",
-)
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_MODELS = [
     "nvidia/nemotron-3-super-120b-a12b:free",
     "stepfun/step-3.5-flash:free",
@@ -112,6 +109,9 @@ OPENROUTER_MODELS = [
 
 def call_openrouter(prompt, system=SYSTEM_PROMPT, max_tokens=500):
     """Call OpenRouter API with automatic model fallback routing."""
+    if not OPENROUTER_API_KEY:
+        print("  OPENROUTER_API_KEY is not set, so only the retrieved text is shown.")
+        return None, None
     import requests
     try:
         resp = requests.post(
